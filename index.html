@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math in jQuery</title>
+
+<!-- Bootstrap 4 -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* HEADER */
+.header-bg {
+    background: linear-gradient(135deg, #1f2d3d, #2c3e50);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* FOOTER */
+.footer-bg {
+    background: #1f2d3d;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+/* CENTER CARD */
+.math-card {
+    background: white;
+    padding: 25px;
+    margin-top: 40px;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+#result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-bg">
+    <h2>Math in jQuery</h2>
+</div>
+
+<div class="container d-flex justify-content-center">
+
+<div class="math-card">
+
+<label>First Number:</label>
+<input type="number" id="num1">
+
+<select id="operator">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="/">/</option>
+    <option value="*">*</option>
+</select>
+
+<label>Second Number:</label>
+<input type="number" id="num2">
+
+<br>
+
+<button class="btn btn-primary mt-2" id="solveBtn">Solve</button>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer-bg">
+    <p>© 2026 Aldwin V. Talo | MSIT114-Specialization Course 1</p>
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+    $("#solveBtn").click(function(){
+
+        let first = $("#num1").val();
+        let second = $("#num2").val();
+        let operator = $("#operator").val();
+
+        // If empty, no result shown
+        if(first === "" || second === "") {
+            $("#result").text("");
+            return;
+        }
+
+        first = Number(first);
+        second = Number(second);
+
+        let result;
+
+        if(operator === "+") result = first + second;
+        else if(operator === "-") result = first - second;
+        else if(operator === "*") result = first * second;
+        else if(operator === "/") result = first / second;
+
+        $("#result").text("Result: " + result);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
